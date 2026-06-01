@@ -15,14 +15,14 @@ public class Polynomial {
         this.exponents = exponents;
     }
 
-    public Polynomial (File file) {
+    public Polynomial (File file) throws IOException {
         Scanner inFile = new Scanner (file);
         String line = inFile.nextLine();
         String [] exp = line.split("((?<=-)|(?=-)|(?=+)|(?<=+))");
         int sign = 1;
         int count = 0;
         for (int i = 0; i < exp.length; i++) {
-            if (exp[i] != '-' && exp[i] != '+')
+            if (!exp[i].equals("-") && !exp[i].equals("+"))
                 count++;
         }
 
@@ -34,34 +34,34 @@ public class Polynomial {
         int temp = 0;
 
         while (count < this.coefficients.length) {
-            if (exp[index] == '-' || exp[index] == '+') {
-                if (exp[index] == '-')
+            if (exp[index].equals("-") || exp[index].equals("+")) {
+                if (exp[index].equals("-"))
                     sign = -1;
                 else
                     sign = 1;
                 index++;
-                temp = exp[index].find('x');
+                temp = exp[index].indexOf("x");
                 if (temp != -1) {
-                    this.coefficients[count] = Double.parseDouble(exp[index].substring(0, find)) * (-1) * sign;
-                    this.exponents[count] = Integer.parseInt(exp[index].substring(find+1));
+                    this.coefficients[count] = Double.parseDouble(exp[index].substring(0, temp)) * (-1) * sign;
+                    this.exponents[count] = Integer.parseInt(exp[index].substring(temp+1));
                 } else {
                     this.coefficients[count] = Double.parseDouble(exp[index]);
                     this.exponents[count] = 0;
                 }
                 count++;
-                continue
+                continue;
             } else {
                 sign = 1;
-                temp = exp[index].find('x');
+                temp = exp[index].indexOf("x");
                 if (temp != -1) {
-                    this.coefficients[count] = Double.parseDouble(exp[index].substring(0, find)) * (-1) * sign;
-                    this.exponents[count] = Integer.parseInt(exp[index].substring(find+1));
+                    this.coefficients[count] = Double.parseDouble(exp[index].substring(0, temp)) * (-1) * sign;
+                    this.exponents[count] = Integer.parseInt(exp[index].substring(temp+1));
                 } else {
                     this.coefficients[count] = Double.parseDouble(exp[index]);
                     this.exponents[count] = 0;
                 }
                 count++;
-                continue
+                continue;
             }
         }
         inFile.close();
@@ -69,7 +69,7 @@ public class Polynomial {
     }
 
     public Polynomial add (Polynomial p) {
-        int degree 0;
+        int degree = 0;
         for (int i = 0; i < p.exponents.length; i++){
             if (degree < p.exponents[i])
                 degree = p.exponents[i];
@@ -133,7 +133,7 @@ public class Polynomial {
                 res += temp * coefficients[i];
             }
         }
-        return res
+        return res;
     }
 
     public boolean hasRoot (double x){
@@ -150,7 +150,7 @@ public class Polynomial {
                 res += temp * coefficients[i];
             }
         }
-        return res == 0
+        return res == 0;
     }
 
     public Polynomial multiply (Polynomial p) {
@@ -166,16 +166,16 @@ public class Polynomial {
             temp = new Polynomial(tempC, tempE);
             res = res.add(temp);
         }
-        return res
+        return res;
     }
 
-    public void saveToFile (String fileName) {
+    public void saveToFile (String fileName) throws IOException {
         FileWriter outFile = new FileWriter(fileName);
         String res = "";
         if(coefficients.length == 0){
             outFile.write("0");
             outFile.close();
-            return
+            return;
         }
         if (coefficients[0] < 0) {
             res += '-';
